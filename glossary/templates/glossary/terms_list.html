@@ -1,0 +1,31 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Термины — Справочник по Python{% endblock %}
+
+{% block content %}
+<h1>Термины</h1>
+
+<form class="search-form" method="get" action="{% url 'terms_list' %}">
+    <input type="search" name="q" value="{{ search_query }}" placeholder="Поиск по названию" aria-label="Поиск по названию">
+    <button type="submit">Найти</button>
+</form>
+
+{% if no_results %}
+<p class="notice">Ничего не найдено</p>
+{% elif show_empty_list %}
+<p class="muted">В справочнике пока нет записей.</p>
+{% else %}
+<ul class="term-list">
+    {% for item in terms %}
+    <li>
+        <p class="term-name">{{ item.term }}</p>
+        <p class="term-definition">{{ item.definition }}</p>
+    </li>
+    {% empty %}
+    <li class="muted">Нет записей для отображения.</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<p><a class="btn" href="{% url 'add_term' %}">Добавить термин</a></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+<p>{{ description }}</p>
+<p class="muted">Перейдите к <a href="{% url 'terms_list' %}">списку терминов</a>, добавьте новую запись или посмотрите <a href="{% url 'stats' %}">статистику</a>.</p>
+{% endblock %}

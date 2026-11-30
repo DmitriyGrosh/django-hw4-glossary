@@ -1,0 +1,28 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Добавить термин — Справочник по Python{% endblock %}
+
+{% block content %}
+<h1>Добавить термин</h1>
+
+{% if errors %}
+<div class="errors" role="alert">
+    <ul>
+        {% for message in errors %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form method="post" action="{% url 'add_term' %}">
+    {% csrf_token %}
+    <label for="id_term">Термин</label>
+    <input type="text" id="id_term" name="term" value="{{ term_value }}" autocomplete="off">
+
+    <label for="id_definition">Определение</label>
+    <textarea id="id_definition" name="definition">{{ definition_value }}</textarea>
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
