@@ -4,16 +4,37 @@
 
 {% block content %}
 <h1>Статистика</h1>
-<p class="muted">Показатели по всему справочнику (поиск на них не влияет).</p>
 
 <div class="stats-grid">
+    <section class="stat-card">
+        <p class="muted">Всего тем</p>
+        <p class="stat-value">{{ topic_count }}</p>
+    </section>
     <section class="stat-card">
         <p class="muted">Всего терминов</p>
         <p class="stat-value">{{ term_count }}</p>
     </section>
-    <section class="stat-card">
-        <p class="muted">Среднее число слов в определении</p>
-        <p class="stat-value">{{ average_words }}</p>
-    </section>
 </div>
+
+<h2>Термины по темам</h2>
+<table class="stats-table">
+    <thead>
+        <tr>
+            <th>Тема</th>
+            <th>Терминов</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in topic_rows %}
+        <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.term_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2" class="muted">Тем пока нет.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 {% endblock %}

@@ -15,6 +15,7 @@
 </div>
 {% endif %}
 
+{% if topics %}
 <form method="post" action="{% url 'add_term' %}">
     {% csrf_token %}
     <label for="id_term">Термин</label>
@@ -23,6 +24,19 @@
     <label for="id_definition">Определение</label>
     <textarea id="id_definition" name="definition">{{ definition_value }}</textarea>
 
+    <label for="id_topic_id">Тема</label>
+    <select id="id_topic_id" name="topic_id">
+        <option value="">— выберите тему —</option>
+        {% for topic in topics %}
+        <option value="{{ topic.id }}"{% if selected_topic_id == topic.id %} selected{% endif %}>{{ topic.name }}</option>
+        {% endfor %}
+    </select>
+
     <button type="submit">Сохранить</button>
 </form>
+{% else %}
+<p class="notice">
+    Тем пока нет. <a href="{% url 'add_topic' %}">Создайте тему</a>, чтобы добавить термин.
+</p>
+{% endif %}
 {% endblock %}

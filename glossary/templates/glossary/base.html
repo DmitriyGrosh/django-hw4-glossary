@@ -17,10 +17,18 @@
                 <a href="{% url 'home' %}">Главная</a>
                 <a href="{% url 'terms_list' %}">Термины</a>
                 <a href="{% url 'add_term' %}">Добавить термин</a>
+                <a href="{% url 'add_topic' %}">Добавить тему</a>
                 <a href="{% url 'stats' %}">Статистика</a>
             </nav>
         </header>
         <main>
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
             {% block content %}{% endblock %}
         </main>
     </div>

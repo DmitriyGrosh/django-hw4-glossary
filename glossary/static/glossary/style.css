@@ -102,25 +102,19 @@ h1 {
     margin: 0 0 0.25rem;
 }
 
+.term-topic {
+    margin: 0 0 0.25rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
 .term-definition {
     margin: 0;
     color: var(--muted);
 }
 
-.search-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-}
-
-.search-form input[type="search"] {
-    flex: 1;
-    min-width: 12rem;
-}
-
 input[type="text"],
-input[type="search"],
+select,
 textarea {
     width: 100%;
     padding: 0.5rem 0.65rem;
@@ -183,6 +177,15 @@ button:hover,
     border-radius: 6px;
 }
 
+.messages {
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem 0.75rem 2rem;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    color: #065f46;
+}
+
 .stats-grid {
     display: grid;
     gap: 1rem;
@@ -199,4 +202,27 @@ button:hover,
     font-size: 1.75rem;
     font-weight: 700;
     margin: 0.25rem 0 0;
+}
+
+.stats-table {
+    width: 100%;
+    margin-top: 0.75rem;
+    border-collapse: collapse;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-table th:last-child,
+.stats-table td:last-child {
+    text-align: right;
+}
+
+h2 {
+    margin: 1.5rem 0 0;
+    font-size: 1.1rem;
 }

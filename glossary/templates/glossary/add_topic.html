@@ -1,0 +1,25 @@
+{% extends "glossary/base.html" %}
+
+{% block title %}Добавить тему — Справочник по Python{% endblock %}
+
+{% block content %}
+<h1>Добавить тему</h1>
+
+{% if errors %}
+<div class="errors" role="alert">
+    <ul>
+        {% for message in errors %}
+        <li>{{ message }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form method="post" action="{% url 'add_topic' %}">
+    {% csrf_token %}
+    <label for="id_name">Название темы</label>
+    <input type="text" id="id_name" name="name" value="{{ name_value }}" autocomplete="off">
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
